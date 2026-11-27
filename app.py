@@ -1,5 +1,6 @@
 import joblib
 from fastapi import FastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, Field
 
 artifact = joblib.load("model.joblib")
@@ -7,7 +8,7 @@ model = artifact["model"]
 target_names = artifact["target_names"]
 
 app = FastAPI(title="Iris API")
-
+Instrumentator().instrument(app).expose(app)
 
 class IrisInput(BaseModel):
     sepal_length: float = Field(gt=0, lt=20)
